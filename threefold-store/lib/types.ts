@@ -9,6 +9,7 @@ export type Product = {
   price: number;
   compare_at_price: number | null;
   image_url: string | null;
+  images?: string[];
   stock: number;
   sizes: string[];
   colors: string[];
