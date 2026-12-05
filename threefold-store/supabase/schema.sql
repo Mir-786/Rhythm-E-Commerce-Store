@@ -296,4 +296,4 @@ using (bucket_id = 'product-images' and public.is_admin());
 
 -- IMPORTANT: After creating your own account and confirming its email, run this command
 -- with the email address you registered. Never make the admin role available in sign-up UI.
--- update public.profiles set role = 'admin' where email = 'YOUR-LOGIN-EMAIL@example.com';
+-- updatet public.profiles set role = 'admin' where email = 'YOUR-LOGIN-EMAIL@example.com';
