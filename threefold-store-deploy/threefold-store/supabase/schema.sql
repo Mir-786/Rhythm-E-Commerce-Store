@@ -1,6 +1,5 @@
 -- THREEFOLD ecommerce database
 -- Run this entire file in Supabase Dashboard → SQL Editor → New query.
--- Safe additive migration for existing stores:
 
 create extension if not exists pgcrypto;
 
@@ -20,7 +19,6 @@ create table if not exists public.products (
   price numeric(10,2) not null check (price >= 0),
   compare_at_price numeric(10,2),
   image_url text,
-  images jsonb not null default '[]'::jsonb,
   stock integer not null default 0 check (stock >= 0),
   sizes text[] not null default '{}',
   colors text[] not null default '{}',
@@ -28,8 +26,6 @@ create table if not exists public.products (
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
-
-alter table public.products add column if not exists images jsonb not null default '[]'::jsonb;
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),

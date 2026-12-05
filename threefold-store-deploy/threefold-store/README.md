@@ -130,16 +130,3 @@ npm run build   # Production build
 npm run start   # Run production build locally
 npm run lint    # ESLint
 ```
-
-
-## Product gallery and product URLs (updated)
-
-- Product detail URLs use `/product/<product-name-slug>` and can be opened directly or refreshed.
-- Category URLs use `/category/t-shirts`, `/category/mobile-covers`, and `/category/customize-gifts`.
-- `/products` opens the full catalogue.
-- Admin product form accepts multiple images in one upload. Existing gallery images can be moved up/down or removed; the first image is the primary image.
-- Customers can swipe the product gallery on touchscreens or use previous/next controls and image dots.
-
-### Apply the database update
-
-Run the updated `supabase/schema.sql` in Supabase SQL Editor. It adds the `images` JSONB column safely if the `products` table already exists. Keep the existing `image_url` column for backwards compatibility.
