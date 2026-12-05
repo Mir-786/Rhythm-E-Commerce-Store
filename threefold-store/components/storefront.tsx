@@ -42,6 +42,8 @@ export default function Storefront() {
   const [cartHydrated, setCartHydrated] = useState(false);
   const [notice, setNotice] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
+  const [productLoading, setProductLoading] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const [adminTab, setAdminTab] = useState<"orders" | "products">("orders");
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [productFormOpen, setProductFormOpen] = useState(false);
@@ -86,7 +88,7 @@ export default function Storefront() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("threefold-cart");
+      const saved = window.localStorage.getItem("rhythm-cart");
       if (saved) setCart(JSON.parse(saved) as CartItem[]);
     } catch { /* Ignore an invalid or unavailable local cart. */ }
     setCartHydrated(true);
@@ -94,7 +96,7 @@ export default function Storefront() {
 
   useEffect(() => {
     if (!cartHydrated) return;
-    try { window.localStorage.setItem("threefold-cart", JSON.stringify(cart)); }
+    try { window.localStorage.setItem("rhythm-cart", JSON.stringify(cart)); }
     catch { /* Storage may be unavailable in private browsing. */ }
   }, [cart, cartHydrated]);
 
@@ -135,6 +137,18 @@ export default function Storefront() {
     setProductOpen(product); setGalleryIndex(0); setSelectedSize(product.sizes?.[0] || ""); setSelectedColor(product.colors?.[0] || "");
   }
 
+  useEffect(() => {
+    const onPopState = () => {
+      if (window.location.pathname.startsWith("/product/")) {
+        const slug = decodeURIComponent(window.location.pathname.split("/").filter(Boolean).at(-1) || "");
+        const found = products.find(p => p.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === slug);
+        if (found) { setProductOpen(found); setGalleryIndex(0); }
+      } else { setProductOpen(null); setZoomed(false); }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [products]);
+
   const filteredProducts = useMemo(() => products.filter(p =>
     (category === "All" || p.category === category) &&
     (p.name.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase()))
@@ -144,16 +158,17 @@ export default function Storefront() {
   const isAdmin = profile?.role === "admin";
 
   function openProduct(product: Product) {
-    setProductOpen(product);
+    setProductLoading(true); window.setTimeout(() => setProductLoading(false), 850);
+    setZoomed(false); setProductOpen(product);
     setGalleryIndex(0);
     const slug = product.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    window.history.pushState({ threefoldProduct: true }, "", `/product/${slug}`);
+    window.history.pushState({ rhythmProduct: true }, "", `/product/${slug}`);
     setSelectedSize(product.sizes?.[0] || "");
     setSelectedColor(product.colors?.[0] || "");
     setCustomization("");
   }
 
-  function closeProduct() { setProductOpen(null); if (window.location.pathname.startsWith("/product/")) window.history.pushState({}, "", "/"); }
+  function closeProduct() { setProductOpen(null); setZoomed(false); if (window.location.pathname.startsWith("/product/")) window.history.back(); }
 
   async function shareProduct(product: Product) {
     const slug = product.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -174,8 +189,10 @@ export default function Storefront() {
       if (found < 0) return [...previous, { product, quantity: 1, size: selectedSize, color: selectedColor, customization: customization.trim() }];
       return previous.map((item, index) => index === found ? { ...item, quantity: Math.min(item.quantity + 1, product.stock) } : item);
     });
-    closeProduct();
-    showNotice("Added to your bag.");
+    setProductOpen(null); setZoomed(false);
+    if (window.location.pathname.startsWith("/product/")) window.history.back();
+    setCartOpen(false); setCheckoutOpen(true);
+    showNotice("Added to your bag. Continue to checkout.");
   }
 
   function changeCartQty(index: number, delta: number) {
@@ -201,6 +218,17 @@ export default function Storefront() {
     }
     setAuthOpen(false); showNotice(authMode === "signup" ? "Welcome! Your account is ready." : "Signed in successfully.");
     await refresh(result.data.user);
+  }
+
+  async function signInWithGoogle() {
+    if (!supabase) return;
+    setBusy(true); setAuthError("");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin },
+    });
+    setBusy(false);
+    if (error) setAuthError(error.message);
   }
 
   async function signOut() {
@@ -291,10 +319,11 @@ export default function Storefront() {
 
   return (
     <main className="site-shell">
+      {productLoading && <div className="color-progress"><span/></div>}
       <div className="announcement"><span>{STORE.announcement}</span><span className="announcement-right">A little something for everyone <ArrowUpRight size={13} /></span></div>
       <header className="site-header">
         <button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setMobileNav(!mobileNav)}><Menu /></button>
-        <button className="brand" onClick={() => { setScreen("shop"); setCategory("All"); }} aria-label="Go to home"><span className="brand-symbol">3</span><span>{STORE.name}<small>GOODS FOR GOOD MOODS</small></span></button>
+        <button className="brand" onClick={() => { setScreen("shop"); setCategory("All"); }} aria-label="Go to home"><span className="brand-symbol">R</span><span>{STORE.name}<small>GOODS FOR GOOD MOODS</small></span></button>
         <nav className={`main-nav ${mobileNav ? "nav-open" : ""}`}>
           <button className={category === "All" && screen === "shop" ? "nav-active" : ""} onClick={() => { setScreen("shop"); setCategory("All"); window.history.pushState({}, "", "/products"); setMobileNav(false); }}>Shop all</button>
           {CATEGORIES.map(item => <button key={item.name} className={category === item.name && screen === "shop" ? "nav-active" : ""} onClick={() => { setScreen("shop"); setCategory(item.name); window.history.pushState({}, "", `/category/${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`); setMobileNav(false); }}>{item.name}</button>)}
@@ -305,6 +334,8 @@ export default function Storefront() {
           <button className="bag-trigger" onClick={() => setCartOpen(true)} aria-label={`Shopping bag, ${cartCount} items`}><ShoppingBag size={19} /><span>Bag</span><b>{cartCount}</b></button>
         </div>
       </header>
+
+      {mobileNav && <div className="drawer-backdrop" onClick={() => setMobileNav(false)}><aside className="side-drawer" onClick={e => e.stopPropagation()}><div className="drawer-head"><div className="drawer-brand"><span className="brand-symbol">R</span><strong>RHYTHM</strong></div><button className="icon-button" onClick={() => setMobileNav(false)} aria-label="Close menu"><X/></button></div><button className="drawer-link" onClick={() => { setScreen("shop"); setCategory("All"); setMobileNav(false); }}>Shop all</button>{CATEGORIES.map(c => <button className="drawer-link" key={c.name} onClick={() => { setScreen("shop"); setCategory(c.name); setMobileNav(false); }}>{c.name}</button>)}<div className="drawer-divider"/>{user ? <><button className="drawer-link" onClick={() => { setScreen("orders"); setMobileNav(false); }}>My orders / Account</button>{isAdmin && <button className="drawer-link" onClick={() => { setScreen("admin"); setMobileNav(false); }}>Admin dashboard</button>}<button className="drawer-auth danger" onClick={() => { setMobileNav(false); void signOut(); }}><LogOut size={17}/> Log out</button></> : <><button className="drawer-auth" onClick={() => { setAuthMode("login"); setAuthOpen(true); setMobileNav(false); }}><LogIn size={17}/> Login</button><button className="drawer-auth secondary" onClick={() => { setAuthMode("signup"); setAuthOpen(true); setMobileNav(false); }}>Create account</button></>}</aside></div>}
 
       {!supabase && <div className="setup-banner"><ShieldCheck size={18}/><div><strong>Connect your store database to go live.</strong><span>Add your Supabase URL and publishable key using the setup guide included with this project.</span></div></div>}
 
@@ -333,9 +364,9 @@ export default function Storefront() {
 
       {cartOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setCartOpen(false); }}><aside className="drawer"><div className="drawer-head"><div><span className="eyebrow">YOUR PICKS</span><h2>Your bag <em>({cartCount})</em></h2></div><button className="icon-button" onClick={() => setCartOpen(false)} aria-label="Close bag"><X/></button></div>{cart.length ? <><div className="cart-items">{cart.map((item, index) => <div className="cart-item" key={`${item.product.id}-${index}`}><img src={item.product.image_url || (item.product.category === "T-Shirts" ? "/demo/tee.svg" : item.product.category === "Mobile Covers" ? "/demo/cover.svg" : "/demo/gift.svg")} alt=""/><div className="cart-item-main"><strong>{item.product.name}</strong><small>{[item.size, item.color, item.customization].filter(Boolean).join(" · ") || item.product.category}</small><div className="qty-control"><button onClick={() => changeCartQty(index, -1)} aria-label="Decrease quantity"><Minus size={13}/></button><span>{item.quantity}</span><button onClick={() => changeCartQty(index, 1)} aria-label="Increase quantity"><Plus size={13}/></button></div></div><strong>{money(item.product.price * item.quantity)}</strong><button className="remove-item" onClick={() => setCart(prev => prev.filter((_, i) => i !== index))} aria-label="Remove item"><X size={14}/></button></div>)}</div><div className="drawer-bottom"><div className="subtotal"><span>Subtotal</span><strong>{money(cartTotal)}</strong></div><small>Delivery charges, if any, will be confirmed with your order.</small><button className="button-dark full-button" onClick={() => { setCartOpen(false); if (!user) { setAuthMode("login"); setAuthOpen(true); setCheckoutError("Sign in to continue to checkout."); } else setCheckoutOpen(true); }}>Continue to checkout <ArrowRight size={16}/></button></div></> : <div className="empty-state cart-empty"><ShoppingBag size={34}/><h3>Your bag is taking a little break.</h3><p>Find something you love and it will show up here.</p><button className="button-dark" onClick={() => { setCartOpen(false); setScreen("shop"); }}>Explore products <ArrowUpRight size={16}/></button></div>}</aside></div>}
 
-      {productOpen && <div className="overlay modal-overlay" onMouseDown={e => { if (e.target === e.currentTarget) closeProduct(); }}><div className="product-modal"><button className="modal-close icon-button" onClick={() => closeProduct()} aria-label="Close"><X/></button><div className="modal-product-image" onTouchStart={e => (window as Window & { __tfTouchX?: number }).__tfTouchX = e.touches[0].clientX} onTouchEnd={e => { const start = (window as Window & { __tfTouchX?: number }).__tfTouchX || 0; const delta = e.changedTouches[0].clientX - start; if (Math.abs(delta) > 45 && (productOpen.images?.length || 0) > 1) setGalleryIndex(i => (i + (delta < 0 ? 1 : -1) + (productOpen.images?.length || 1)) % (productOpen.images?.length || 1)); }}><img src={(productOpen.images?.length ? productOpen.images : [productOpen.image_url || (productOpen.category === "T-Shirts" ? "/demo/tee.svg" : productOpen.category === "Mobile Covers" ? "/demo/cover.svg" : "/demo/gift.svg")])[galleryIndex] || productOpen.image_url || "/demo/tee.svg"} alt={`${productOpen.name} image ${galleryIndex + 1}`}/>{(productOpen.images?.length || 0) > 1 && <><button type="button" className="gallery-arrow gallery-prev" onClick={() => setGalleryIndex(i => (i - 1 + (productOpen.images?.length || 1)) % (productOpen.images?.length || 1))} aria-label="Previous image"><ArrowLeft/></button><button type="button" className="gallery-arrow gallery-next" onClick={() => setGalleryIndex(i => (i + 1) % (productOpen.images?.length || 1))} aria-label="Next image"><ArrowRight/></button><div className="gallery-dots">{productOpen.images?.map((url, i) => <button key={url + i} className={galleryIndex === i ? "active" : ""} onClick={() => setGalleryIndex(i)} aria-label={`Show image ${i + 1}`}/>)}</div></>}</div><div className="modal-product-copy"><div className="product-detail-topline"><span className="eyebrow">{productOpen.category}</span><button type="button" className="product-share-button" onClick={() => void shareProduct(productOpen)}><Share2 size={16}/> Share</button></div><h2>{productOpen.name}</h2><div className="modal-price">{money(productOpen.price)} {productOpen.compare_at_price && productOpen.compare_at_price > productOpen.price ? <del>{money(productOpen.compare_at_price)}</del> : null}</div><p>{productOpen.description}</p>{productOpen.sizes?.length > 0 && <label className="field-label">Choose size<div className="choice-row">{productOpen.sizes.map(size => <button key={size} className={selectedSize === size ? "choice selected" : "choice"} onClick={() => setSelectedSize(size)}>{size}</button>)}</div></label>}{productOpen.colors?.length > 0 && <label className="field-label">Choose colour<div className="choice-row">{productOpen.colors.map(color => <button key={color} className={selectedColor === color ? "choice selected" : "choice"} onClick={() => setSelectedColor(color)}>{color}</button>)}</div></label>}{productOpen.customizable && <label className="field-label">Personalization <textarea value={customization} onChange={e => setCustomization(e.target.value)} placeholder="Tell us the name, message or design you would like…" rows={3}/></label>}<div className="stock-note"><span className="stock-dot"/> {productOpen.stock} available</div><button className="button-dark full-button" onClick={() => addToCart(productOpen)}>Add to bag · {money(productOpen.price)} <ShoppingBag size={16}/></button><div className="modal-safe"><ShieldCheck size={15}/> Secure ordering · Cash on delivery</div></div></div></div>}
+      {productOpen && <div className="overlay modal-overlay product-view-overlay"><div className="product-modal"><div className="product-view-header"><button className="product-menu-button" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu/></button><button className="brand" onClick={() => { closeProduct(); setScreen("shop"); }}><span className="brand-symbol">R</span><span>RHYTHM<small>GOODS FOR GOOD MOODS</small></span></button><button className="product-bag-button" onClick={() => { setProductOpen(null); setCartOpen(true); }}><ShoppingBag size={19}/><b>{cartCount}</b></button></div><div className={`modal-product-image ${zoomed ? "is-zoomed" : ""}`} onDoubleClick={() => setZoomed(v => !v)} onTouchStart={e => (window as Window & { __tfTouchX?: number }).__tfTouchX = e.touches[0].clientX} onTouchEnd={e => { const start = (window as Window & { __tfTouchX?: number }).__tfTouchX || 0; const delta = e.changedTouches[0].clientX - start; if (Math.abs(delta) > 45 && (productOpen.images?.length || 0) > 1) setGalleryIndex(i => (i + (delta < 0 ? 1 : -1) + (productOpen.images?.length || 1)) % (productOpen.images?.length || 1)); }}><img src={(productOpen.images?.length ? productOpen.images : [productOpen.image_url || (productOpen.category === "T-Shirts" ? "/demo/tee.svg" : productOpen.category === "Mobile Covers" ? "/demo/cover.svg" : "/demo/gift.svg")])[galleryIndex] || productOpen.image_url || "/demo/tee.svg"} alt={`${productOpen.name} image ${galleryIndex + 1}`}/>{(productOpen.images?.length || 0) > 1 && <><button type="button" className="gallery-arrow gallery-prev" onClick={() => setGalleryIndex(i => (i - 1 + (productOpen.images?.length || 1)) % (productOpen.images?.length || 1))} aria-label="Previous image"><ArrowLeft/></button><button type="button" className="gallery-arrow gallery-next" onClick={() => setGalleryIndex(i => (i + 1) % (productOpen.images?.length || 1))} aria-label="Next image"><ArrowRight/></button><div className="gallery-dots">{productOpen.images?.map((url, i) => <button key={url + i} className={galleryIndex === i ? "active" : ""} onClick={() => setGalleryIndex(i)} aria-label={`Show image ${i + 1}`}/>)}</div></>}</div><div className="modal-product-copy"><div className="product-detail-topline"><span className="eyebrow">{productOpen.category}</span><button type="button" className="product-share-button" onClick={() => void shareProduct(productOpen)}><Share2 size={16}/> Share</button></div><h2>{productOpen.name}</h2><div className="modal-price">{money(productOpen.price)} {productOpen.compare_at_price && productOpen.compare_at_price > productOpen.price ? <del>{money(productOpen.compare_at_price)}</del> : null}</div><p>{productOpen.description}</p>{productOpen.sizes?.length > 0 && <label className="field-label">Choose size<div className="choice-row">{productOpen.sizes.map(size => <button key={size} className={selectedSize === size ? "choice selected" : "choice"} onClick={() => setSelectedSize(size)}>{size}</button>)}</div></label>}{productOpen.colors?.length > 0 && <label className="field-label">Choose colour<div className="choice-row">{productOpen.colors.map(color => <button key={color} className={selectedColor === color ? "choice selected" : "choice"} onClick={() => setSelectedColor(color)}>{color}</button>)}</div></label>}{productOpen.customizable && <label className="field-label">Personalization <textarea value={customization} onChange={e => setCustomization(e.target.value)} placeholder="Tell us the name, message or design you would like…" rows={3}/></label>}<div className="stock-note"><span className="stock-dot"/> {productOpen.stock} available</div><button className="button-dark full-button" onClick={() => addToCart(productOpen)}>Add to bag · {money(productOpen.price)} <ShoppingBag size={16}/></button><div className="modal-safe"><ShieldCheck size={15}/> Secure ordering · Cash on delivery</div></div></div></div>}
 
-      {authOpen && <div className="overlay modal-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false); }}><div className="auth-modal"><button className="modal-close icon-button" onClick={() => setAuthOpen(false)} aria-label="Close"><X/></button><div className="auth-emblem">3</div><span className="eyebrow">{authMode === "login" ? "GOOD TO SEE YOU AGAIN" : "YOUR NEW FAVOURITE CORNER"}</span><h2>{authMode === "login" ? <>Welcome <em>back.</em></> : <>Come on <em>in.</em></>}</h2><p>{authMode === "login" ? "Sign in to check your orders and keep shopping." : "Create an account to place orders and track deliveries."}</p><form onSubmit={handleAuth} className="stack-form">{authMode === "signup" && <label>Full name<input name="full_name" required placeholder="Your name" autoComplete="name"/></label>}<label>Email address<input name="email" type="email" required placeholder="you@example.com" autoComplete="email"/></label><label>Password<input name="password" type="password" minLength={6} required placeholder="At least 6 characters" autoComplete={authMode === "login" ? "current-password" : "new-password"}/></label>{authError && <div className="form-error">{authError}</div>}<button className="button-dark full-button" disabled={busy}>{busy ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"} <ArrowRight size={16}/></button></form><div className="auth-switch">{authMode === "login" ? "New around here?" : "Already have an account?"} <button onClick={() => { setAuthMode(authMode === "login" ? "signup" : "login"); setAuthError(""); }}>{authMode === "login" ? "Create an account" : "Sign in"}</button></div><div className="auth-note"><ShieldCheck size={14}/> Your account details are protected.</div></div></div>}
+      {authOpen && <div className="overlay modal-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false); }}><div className="auth-modal"><button className="modal-close icon-button" onClick={() => setAuthOpen(false)} aria-label="Close"><X/></button><div className="auth-emblem">R</div><span className="eyebrow">{authMode === "login" ? "GOOD TO SEE YOU AGAIN" : "YOUR NEW FAVOURITE CORNER"}</span><h2>{authMode === "login" ? <>Welcome <em>back.</em></> : <>Come on <em>in.</em></>}</h2><p>{authMode === "login" ? "Sign in to check your orders and keep shopping." : "Create an account to place orders and track deliveries."}</p><form onSubmit={handleAuth} className="stack-form">{authMode === "signup" && <label>Full name<input name="full_name" required placeholder="Your name" autoComplete="name"/></label>}<label>Email address<input name="email" type="email" required placeholder="you@example.com" autoComplete="email"/></label><label>Password<input name="password" type="password" minLength={6} required placeholder="At least 6 characters" autoComplete={authMode === "login" ? "current-password" : "new-password"}/></label>{authError && <div className="form-error">{authError}</div>}<button className="button-dark full-button" disabled={busy}>{busy ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"} <ArrowRight size={16}/></button></form><button type="button" className="google-auth-button" onClick={() => void signInWithGoogle()} disabled={busy}><span className="google-g">G</span> Continue with Google</button><div className="auth-switch">{authMode === "login" ? "New around here?" : "Already have an account?"} <button onClick={() => { setAuthMode(authMode === "login" ? "signup" : "login"); setAuthError(""); }}>{authMode === "login" ? "Create an account" : "Sign in"}</button></div><div className="auth-note"><ShieldCheck size={14}/> Your account details are protected.</div></div></div>}
 
       {checkoutOpen && <div className="overlay modal-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setCheckoutOpen(false); }}><div className="checkout-modal"><button className="modal-close icon-button" onClick={() => setCheckoutOpen(false)} aria-label="Close"><X/></button><div className="checkout-heading"><span className="eyebrow">ALMOST YOURS</span><h2>Delivery <em>details.</em></h2><p>Where should we send your lovely finds?</p></div><form className="stack-form checkout-form" onSubmit={placeOrder}><div className="form-grid"><label className="wide-field">Full name<input name="customer_name" required defaultValue={profile?.full_name || ""} placeholder="Name on the delivery"/></label><label>Mobile number<input name="phone" type="tel" required minLength={10} maxLength={15} placeholder="10-digit number"/></label><label>PIN code<input name="pincode" inputMode="numeric" pattern="[0-9]{6}" required placeholder="6-digit PIN"/></label><label className="wide-field">Full delivery address<textarea name="address" required rows={2} placeholder="House / street / area"/></label><label>City / Town<input name="city" required placeholder="City or town"/></label><label>State<input name="state" required defaultValue="West Bengal"/></label><label className="wide-field">Order note (optional)<textarea name="notes" rows={2} placeholder="Any delivery or customization note?"/></label></div><div className="payment-choice"><div className="payment-icon"><CreditCard/></div><div><strong>Cash on Delivery</strong><small>Pay when your order arrives.</small></div><BadgeCheck size={18}/></div><div className="checkout-total"><span>Total payable</span><strong>{money(cartTotal)}</strong></div>{checkoutError && <div className="form-error">{checkoutError}</div>}<button className="button-dark full-button" disabled={busy}>{busy ? "Placing your order…" : "Place order"} <ArrowRight size={16}/></button><p className="checkout-legal">By placing your order, you confirm that your delivery details are correct.</p></form></div></div>}
 

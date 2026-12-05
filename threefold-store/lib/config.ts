@@ -1,6 +1,6 @@
 /** Change these details before launch. */
 export const STORE = {
-  name: "THREEFOLD",
+  name: "RHYTHM",
   tagline: "Little things. Big personality.",
   announcement: "Made for you · Delivered to your door",
   currency: "INR",

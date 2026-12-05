@@ -1,4 +1,4 @@
-# THREEFOLD — ecommerce store
+# RHYTHM — ecommerce store
 
 A mobile-first ecommerce starter for three product categories: **T-Shirts**, **Mobile Covers**, and **Customize Gifts**. Built with Next.js App Router, Supabase Auth, Supabase Postgres/Storage, and designed for Vercel deployment.
 
@@ -22,7 +22,7 @@ A mobile-first ecommerce starter for three product categories: **T-Shirts**, **M
 4. Your delivery charges, delivery areas and return/refund policy.
 5. Your payment method. This first version supports **Cash on Delivery**. Online UPI/card payments need a payment-provider account and credentials (for example, Razorpay) and are not enabled in this build.
 
-The default brand text is `THREEFOLD`; change it in `lib/config.ts`. The demo illustrations are placeholders, not product photos.
+The default brand text is `RHYTHM`; change it in `lib/config.ts`. The demo illustrations are placeholders, not product photos.
 
 ## 1. Create the Supabase backend
 
@@ -102,7 +102,7 @@ Edit `lib/config.ts`:
 
 ```ts
 export const STORE = {
-  name: "THREEFOLD",
+  name: "RHYTHM",
   tagline: "Little things. Big personality.",
   announcement: "Made for you · Delivered to your door",
   currency: "INR",
@@ -143,3 +143,16 @@ npm run lint    # ESLint
 ### Apply the database update
 
 Run the updated `supabase/schema.sql` in Supabase SQL Editor. It adds the `images` JSONB column safely if the `products` table already exists. Keep the existing `image_url` column for backwards compatibility.
+
+
+## Google sign-in setup
+
+Google sign-in is implemented with Supabase OAuth. To activate it before launch:
+
+1. In Supabase, open **Authentication → Providers → Google** and enable Google.
+2. Add your Google OAuth Client ID and Client Secret from Google Cloud Console.
+3. In Supabase **Authentication → URL Configuration**, add your deployed Vercel origin to the allowed redirect URLs (for example `https://your-store.vercel.app/**`) and set the Site URL.
+4. In Google Cloud Console, add the Supabase callback URL shown in the Google provider settings as an Authorized redirect URI.
+5. Redeploy the site after configuration.
+
+The site now uses the RHYTHM brand, a left-side slide menu with login/create-account/logout links, Google sign-in, automatic checkout opening after Add to bag, product-view header and browser-back navigation, swipe gallery, browser pinch zoom/double-tap zoom, and a short multicolour product-opening progress bar.

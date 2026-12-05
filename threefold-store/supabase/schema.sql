@@ -1,4 +1,4 @@
--- THREEFOLD ecommerce database
+-- RHYTHM ecommerce database
 -- Run this entire file in Supabase Dashboard → SQL Editor → New query.
 -- Safe additive migration for existing stores:
 
