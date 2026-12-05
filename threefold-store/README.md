@@ -1,0 +1,132 @@
+# THREEFOLD — ecommerce store
+
+A mobile-first ecommerce starter for three product categories: **T-Shirts**, **Mobile Covers**, and **Customize Gifts**. Built with Next.js App Router, Supabase Auth, Supabase Postgres/Storage, and designed for Vercel deployment.
+
+## Included
+
+- Customer storefront, category filters, search, product detail and product options
+- Customer registration/sign-in and private order history
+- Checkout with Cash on Delivery
+- Database-side order creation: product prices and stock are checked on the server/database, not trusted from the browser
+- Admin-only product create/edit/delete, image uploads, order list and order-status updates
+- Order statuses: Pending, Confirmed, Processing, Packaged, Shipped, Delivered, Cancelled
+- Row Level Security policies for customer/admin data separation
+- Responsive mobile and desktop layout
+- Editable store name, support contacts and currency settings
+
+## Before launch: things you must provide or confirm
+
+1. Your final business/store name and logo.
+2. Your real product names, photos, prices, sizes/colours, stock and customization instructions.
+3. Your customer support phone/WhatsApp number and email.
+4. Your delivery charges, delivery areas and return/refund policy.
+5. Your payment method. This first version supports **Cash on Delivery**. Online UPI/card payments need a payment-provider account and credentials (for example, Razorpay) and are not enabled in this build.
+
+The default brand text is `THREEFOLD`; change it in `lib/config.ts`. The demo illustrations are placeholders, not product photos.
+
+## 1. Create the Supabase backend
+
+1. Create a project at [Supabase](https://supabase.com/).
+2. Open **SQL Editor → New query**.
+3. Copy and run the complete file `supabase/schema.sql`.
+4. Open **Project Settings → API** (or the project's Connect/API panel) and copy the Project URL and Publishable key.
+5. In Supabase **Authentication → URL Configuration**, set your local Site URL to `http://localhost:3000`. After deployment, add your Vercel production URL as the Site URL and any preview URL patterns you actually use to the Redirect URLs list.
+6. In **Authentication → Providers → Email**, choose whether to require email confirmation. For a real store, leave email confirmation enabled and configure SMTP so customer confirmation messages are reliably delivered.
+
+## 2. Create your admin account
+
+1. Start the site locally using the steps below.
+2. Register your own account from the Sign in button and confirm your email if confirmation is enabled.
+3. In Supabase **SQL Editor**, run the following query with the email used for your own account:
+
+```sql
+update public.profiles
+set role = 'admin'
+where email = 'YOUR-LOGIN-EMAIL@example.com';
+```
+
+4. Sign out and sign back in. You should now see **Store dashboard** in your account area.
+
+Do not add an admin-role selector to customer registration. Do not put the Supabase service-role key in this website or in any `NEXT_PUBLIC_` variable.
+
+## 3. Run locally
+
+Node.js 20.9 or newer is required by the current Next.js installation guide.
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+Edit `.env.local` and add your Supabase project values:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_KEY
+```
+
+Then run:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## 4. Add real products
+
+1. Sign in with your admin account.
+2. Open **Account → Store dashboard → Products → Add product**.
+3. Choose one of the three categories, set the product name, description, price and stock.
+4. Add comma-separated sizes and colours when relevant (for example `S, M, L, XL` and `Black, White`).
+5. Tick personalization for products where customers should enter a name/message/design note.
+6. Upload a clear product photo and choose whether the product should be visible in the store.
+
+The sample SVG files in `public/demo/` are design placeholders. Replace them with your own real product photography before public launch.
+
+## 5. Deploy to Vercel
+
+1. Push this project to a GitHub repository.
+2. In [Vercel](https://vercel.com/), choose **Add New → Project** and import the repository.
+3. Use the detected Next.js framework settings and deploy.
+4. In Vercel **Project → Settings → Environment Variables**, add:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+5. Apply the variables to Production (and Preview/Development if needed), then redeploy.
+6. Add your deployed `https://your-project.vercel.app` domain to Supabase Authentication URL Configuration.
+7. Test a customer registration, a COD order, customer order history, admin product upload, and each order-status update before sharing the store publicly.
+
+## 6. Configure your store identity
+
+Edit `lib/config.ts`:
+
+```ts
+export const STORE = {
+  name: "THREEFOLD",
+  tagline: "Little things. Big personality.",
+  announcement: "Made for you · Delivered to your door",
+  currency: "INR",
+  locale: "en-IN",
+  supportEmail: "hello@example.com",
+  supportPhone: "",
+  whatsappNumber: "",
+};
+```
+
+Use your own brand name and real support details before launching.
+
+## Important launch checks
+
+- Add your actual shipping charge/coverage policy before accepting public orders. The checkout currently records product total only; delivery charge is not calculated in this version.
+- Online payments, automated shipping labels, courier tracking integration, GST invoices, discount codes and returns/refunds are not included in this first version.
+- Supabase database backups, email delivery, storage usage and project billing should be reviewed before launch.
+- Do not publish test products or placeholder contact details as real business information.
+
+## Scripts
+
+```bash
+npm run dev     # Local development
+npm run build   # Production build
+npm run start   # Run production build locally
+npm run lint    # ESLint
+```
