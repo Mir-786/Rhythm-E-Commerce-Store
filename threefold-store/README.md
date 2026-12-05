@@ -156,3 +156,11 @@ Google sign-in is implemented with Supabase OAuth. To activate it before launch:
 5. Redeploy the site after configuration.
 
 The site now uses the RHYTHM brand, a left-side slide menu with login/create-account/logout links, Google sign-in, automatic checkout opening after Add to bag, product-view header and browser-back navigation, swipe gallery, browser pinch zoom/double-tap zoom, and a short multicolour product-opening progress bar.
+
+
+## Latest UI patch
+- Fixed the product detail header to span the full mobile viewport.
+- Added side-by-side Add to bag and Buy now actions.
+- Added related product recommendations beneath product details.
+- Raised the sign-in/register dialog above the product detail overlay and refreshed its layout with segmented sign-in/register tabs and Google sign-in.
+- Updated the loading emblem to the RHYTHM “R”.
