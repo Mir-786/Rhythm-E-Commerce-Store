@@ -191,3 +191,24 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 .site-shell,.site-shell *{-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}
 .site-shell input,.site-shell textarea,.site-shell select,.site-shell [contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important}
 @media(max-width:720px){.admin-header-trigger span{display:none}}
+
+/* RHYTHM usability refinements */
+.category-grid{display:flex;flex-wrap:nowrap;gap:15px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.category-grid::-webkit-scrollbar{display:none}
+.category-card{flex:0 0 calc((100% - 30px)/3);min-width:220px;scroll-snap-align:start}
+@media(max-width:720px){.category-grid{gap:11px;margin-right:-18px;padding-right:18px}.category-card{flex:0 0 min(78vw,290px);min-width:0;height:clamp(190px,58vw,245px)}}
+@media(max-width:360px){.category-card{flex-basis:82vw}}
+.category-number{left:18px;top:17px;padding:7px 10px;border-radius:999px;background:rgba(255,254,250,.82);color:#344b38;font-weight:700;line-height:1;box-shadow:0 2px 8px #0000000b}
+.bag-icon-pop{transform-origin:center;animation:rhythm-cart-bounce .48s cubic-bezier(.2,1.4,.35,1) both}
+@keyframes rhythm-cart-bounce{0%{transform:scale(.55) rotate(-12deg)}55%{transform:scale(1.3) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+.google-logo{width:20px;height:20px;flex:0 0 20px}
+.auth-modal{position:relative}
+.auth-close{position:absolute;right:16px;top:15px;z-index:2;background:#f2f1ec}
+.auth-tabs{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;overflow:hidden}
+.auth-tabs button{transition:color .24s ease,background .24s ease,transform .24s ease}
+.auth-tabs button.active{animation:auth-tab-in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes auth-tab-in{from{opacity:.65;transform:translateY(4px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.forgot-password-link{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:700;text-align:right;padding:2px 0;margin-top:-4px}
+.product-page-footer{margin-top:0}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
