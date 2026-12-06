@@ -212,3 +212,11 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 .product-page-footer{margin-top:0}
 button:focus{outline:none}
 button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
+
+/* Admin order filters and mobile-cover variant selectors */
+.admin-order-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 18px}
+.admin-order-filter label{font-size:12px;font-weight:700;color:var(--muted,#777)}
+.admin-order-filter select,.variant-select{min-height:44px;border:1px solid var(--line,#deded8);border-radius:10px;background:#fff;color:var(--ink,#222);padding:0 14px;font:inherit;outline-offset:2px}
+.admin-order-filter span{font-size:12px;color:var(--muted,#777);margin-left:auto}
+.variant-select{display:block;width:100%;margin-top:9px}
+@media(max-width:560px){.admin-order-filter{align-items:stretch}.admin-order-filter select{flex:1;min-width:150px}.admin-order-filter span{width:100%;margin-left:0}}
