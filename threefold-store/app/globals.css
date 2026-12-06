@@ -181,3 +181,13 @@
 @media(min-width:721px) and (max-width:1100px){.hero-section{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);padding-left:5vw;padding-right:5vw;min-height:470px}.hero-copy h1{font-size:clamp(48px,6vw,68px)}.hero-art{height:350px}.section-wrap{padding-left:5vw;padding-right:5vw}.category-card{height:245px}.category-card-bottom strong{font-size:19px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 13px}}
 @media(max-width:720px){.hero-section{padding:42px 20px 36px;gap:24px}.hero-copy h1{font-size:clamp(48px,13vw,64px);line-height:.98}.hero-art{height:clamp(255px,75vw,340px);border-radius:44% 44% 40% 40% / 36% 36% 48% 48%}.hero-shirt{height:58%;top:21%}.hero-cover{height:50%;top:19%}.hero-gift{height:35%;bottom:2%}.hero-sticker{width:64px;height:64px;font-size:8px}.category-section{padding-top:38px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{height:clamp(170px,52vw,230px)}.category-card img{width:75%;height:76%;left:50%;top:40%}.category-card-bottom{left:12px;right:11px;bottom:12px}.category-card-bottom strong{font-size:clamp(14px,4vw,19px)}.category-card-bottom small{font-size:8px}.category-number{left:12px;top:12px}.round-arrow{width:28px;height:28px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}}
 @media(max-width:360px){.site-header{padding:0 12px}.brand{font-size:12px;gap:6px}.brand-symbol{width:29px;height:29px}.header-actions{gap:4px}.hero-section{padding-left:16px;padding-right:16px}.hero-copy h1{font-size:46px}.category-grid{grid-template-columns:1fr}.category-card{height:205px}.section-wrap{padding-left:16px;padding-right:16px}.product-grid{gap:16px 8px}.product-image{padding:8px}}
+
+/* RHYTHM menu navigation polish: inline SVG icons, neutral focus and copy protection. */
+.drawer-link{display:flex;align-items:center;gap:12px}
+.drawer-link svg,.account-trigger svg{flex:0 0 auto}
+.admin-header-trigger{white-space:nowrap}
+button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,[role="button"]:focus-visible{outline:none!important;box-shadow:none!important}
+/* Keep form controls usable while preventing casual selection/copying of storefront text. */
+.site-shell,.site-shell *{-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}
+.site-shell input,.site-shell textarea,.site-shell select,.site-shell [contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important}
+@media(max-width:720px){.admin-header-trigger span{display:none}}
