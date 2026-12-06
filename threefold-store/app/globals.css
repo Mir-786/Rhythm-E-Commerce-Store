@@ -125,3 +125,19 @@
 .gallery-slide-image.slide-from-previous{animation-name:rhythm-gallery-from-left}
 @keyframes rhythm-gallery-from-right{from{opacity:.55;transform:translateX(7%) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes rhythm-gallery-from-left{from{opacity:.55;transform:translateX(-7%) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+
+
+/* RHYTHM drawer exit motion and product quantity selector */
+.drawer-backdrop.drawer-closing{animation:rhythm-backdrop-out .26s ease both;pointer-events:none}
+.drawer-backdrop.drawer-closing .side-drawer{animation:rhythm-menu-out .26s cubic-bezier(.4,0,.8,.2) both}
+.cart-overlay.drawer-closing{animation:rhythm-backdrop-out .26s ease both;pointer-events:none}
+.cart-overlay.drawer-closing .drawer{animation:rhythm-cart-out .26s cubic-bezier(.4,0,.8,.2) both}
+@keyframes rhythm-menu-out{to{transform:translateX(-105%)}}
+@keyframes rhythm-cart-out{to{transform:translateX(105%);opacity:.85}}
+@keyframes rhythm-backdrop-out{to{opacity:0}}
+.product-quantity-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink)}
+.product-quantity-control{display:flex;align-items:center;gap:15px;border:1px solid var(--line);border-radius:999px;padding:4px;background:#fffefa}
+.product-quantity-control button{width:32px;height:32px;border:0;border-radius:50%;display:grid;place-items:center;background:#edf0e8;color:var(--green);cursor:pointer}
+.product-quantity-control button:disabled{opacity:.35;cursor:not-allowed}
+.product-quantity-control strong{min-width:18px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.product-quantity-row{font-size:13px}.product-quantity-control button{width:34px;height:34px}}
