@@ -244,10 +244,15 @@ export default function Storefront() {
       if (found < 0) return [...previous, { product, quantity: selectedQuantity, size: selectedSize, color: selectedColor, customization: customization.trim() }];
       return previous.map((item, index) => index === found ? { ...item, quantity: Math.min(item.quantity + selectedQuantity, product.stock) } : item);
     });
+    // Buy Now is a direct checkout action: do not call history.back(), which can
+    // race with the checkout route and send the customer to the previous page.
     setProductOpen(null); setZoomed(false);
-    if (window.location.pathname.startsWith("/product/")) window.history.back();
-    setCartOpen(false); setCartClosing(false); setCheckoutOpen(true); window.history.pushState({ rhythmCheckout: true }, "", "/checkout");
-    showNotice("Added to your bag. Continue to checkout.");
+    setCartOpen(false); setCartClosing(false);
+    setCheckoutError("");
+    setCheckoutOpen(true);
+    window.history.pushState({ rhythmCheckout: true }, "", "/checkout");
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    showNotice("Buy Now — continue to checkout.");
   }
 
   function addToBag(product: Product) {

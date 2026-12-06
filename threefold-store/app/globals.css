@@ -141,3 +141,13 @@
 .product-quantity-control button:disabled{opacity:.35;cursor:not-allowed}
 .product-quantity-control strong{min-width:18px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.product-quantity-row{font-size:13px}.product-quantity-control button{width:34px;height:34px}}
+
+/* Refined, slower drawer transitions for RHYTHM */
+.drawer-backdrop{animation:drawer-fade .34s ease both}
+.side-drawer{animation:rhythm-menu-in .48s cubic-bezier(.16,1,.3,1) both}
+@keyframes rhythm-menu-in{from{transform:translate3d(-102%,0,0);opacity:.92}to{transform:translate3d(0,0,0);opacity:1}}
+.drawer-backdrop.drawer-closing .side-drawer{animation:rhythm-menu-out .42s cubic-bezier(.55,.05,.25,1) both}
+.cart-overlay .drawer{animation:rhythm-cart-in .42s cubic-bezier(.16,1,.3,1) both}
+.cart-overlay.drawer-closing .drawer{animation:rhythm-cart-out .38s cubic-bezier(.55,.05,.25,1) both}
+@keyframes rhythm-cart-in{from{transform:translate3d(102%,0,0);opacity:.9}to{transform:translate3d(0,0,0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.side-drawer,.drawer-backdrop,.cart-overlay .drawer{animation-duration:.01ms!important;transition-duration:.01ms!important}}
