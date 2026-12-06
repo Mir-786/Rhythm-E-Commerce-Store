@@ -142,18 +142,13 @@
 .product-quantity-control strong{min-width:18px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.product-quantity-row{font-size:13px}.product-quantity-control button{width:34px;height:34px}}
 
-/* Final interaction polish: slide-only drawers and cart badge feedback */
-.drawer-backdrop{animation:none!important;background:rgba(17,20,17,.42);}
-.drawer-backdrop .side-drawer{animation:rhythm-menu-in .42s cubic-bezier(.22,.8,.22,1) both;will-change:transform;}
-.drawer-backdrop.drawer-closing{animation:none!important;opacity:1!important;}
-.drawer-backdrop.drawer-closing .side-drawer{animation:rhythm-menu-out .38s cubic-bezier(.55,.05,.8,.35) both!important;}
-.cart-overlay{animation:none!important;}
-.cart-overlay.drawer-closing{animation:none!important;opacity:1!important;}
-.cart-overlay.drawer-closing .drawer{animation:rhythm-cart-out .38s cubic-bezier(.55,.05,.8,.35) both!important;}
-@keyframes rhythm-menu-in{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
-@keyframes rhythm-menu-out{from{transform:translate3d(0,0,0)}to{transform:translate3d(-105%,0,0)}}
-@keyframes rhythm-cart-out{from{transform:translate3d(0,0,0)}to{transform:translate3d(105%,0,0)}}
-.bag-trigger.cart-pulse,.product-bag-button.cart-pulse{animation:rhythm-cart-pop .58s cubic-bezier(.2,.85,.25,1.2)}
-.bag-trigger.cart-pulse b,.product-bag-button.cart-pulse b{animation:rhythm-count-pop .58s cubic-bezier(.2,.85,.25,1.2)}
-@keyframes rhythm-cart-pop{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-5deg)}65%{transform:scale(.94) rotate(3deg)}100%{transform:scale(1)}}
-@keyframes rhythm-count-pop{0%{transform:scale(.65)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* RHYTHM final drawer motion: panel moves horizontally; backdrop does not fade. */
+.drawer-backdrop{animation:none!important;background:rgba(17,20,17,.42)}
+.side-drawer{animation:rhythm-panel-in .42s cubic-bezier(.22,.75,.18,1) both}
+.drawer-backdrop.drawer-closing{animation:none!important;background:rgba(17,20,17,.42)}
+.drawer-backdrop.drawer-closing .side-drawer{animation:rhythm-panel-out .38s cubic-bezier(.65,0,.78,.25) both!important}
+@keyframes rhythm-panel-in{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes rhythm-panel-out{from{transform:translate3d(0,0,0)}to{transform:translate3d(-105%,0,0)}}
+.bag-count-badge{transform-origin:center;animation:rhythm-bag-pop .34s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes rhythm-bag-pop{0%{transform:scale(.35);opacity:.4}65%{transform:scale(1.28)}100%{transform:scale(1);opacity:1}}
+.cart-overlay{z-index:130}
