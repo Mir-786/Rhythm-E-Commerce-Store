@@ -12,11 +12,6 @@ A mobile-first ecommerce starter for three product categories: **T-Shirts**, **M
 - Order statuses: Pending, Confirmed, Processing, Packaged, Shipped, Delivered, Cancelled
 - Row Level Security policies for customer/admin data separation
 - Responsive mobile and desktop layout
-- Smooth sliding product-image gallery with swipe, arrow controls and image indicators
-- Product recommendations open at the top of the newly selected product view
-- Browser Back closes the topmost open menu, login, cart or checkout overlay before leaving the page
-- Brand heading on the product view returns directly to the home page
-- Full-screen, mobile-friendly checkout layout
 - Editable store name, support contacts and currency settings
 
 ## Before launch: things you must provide or confirm
