@@ -114,3 +114,14 @@
 .category-card,.product-grid{animation:rhythm-category-enter .38s cubic-bezier(.2,.75,.25,1) both}
 @keyframes rhythm-category-enter{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:720px){.admin-product-row{grid-template-columns:48px minmax(0,1fr) auto;gap:8px}.admin-product-row .product-order-controls{grid-column:2;grid-row:4}.admin-product-row>.small-outline:not(.product-order-controls .small-outline){grid-column:2;grid-row:5}.admin-product-row>.small-danger{grid-column:3;grid-row:5}.admin-product-row>strong{grid-column:2;grid-row:2}.admin-product-row>.status-active,.admin-product-row>.status-inactive{grid-column:3;grid-row:1}.admin-customer-contact{gap:6px}.admin-customer-contact>strong,.admin-customer-contact>span{font-size:12px}.contact-icon{width:32px;height:32px}}
+
+/* Latest catalogue and product navigation refinements */
+.product-card>.add-button{display:none!important}
+.discount-percent{display:inline-flex;align-items:center;gap:3px;padding:4px 7px;border-radius:999px;background:#e9f3e8;color:#26713c;font-size:10px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.product-price .discount-percent{font-size:8px;padding:3px 6px}
+.modal-price .discount-percent{font-size:11px;padding:5px 8px}
+.gallery-slide-image{animation-duration:.36s;animation-timing-function:cubic-bezier(.22,.75,.25,1)}
+.gallery-slide-image.slide-from-next{animation-name:rhythm-gallery-from-right}
+.gallery-slide-image.slide-from-previous{animation-name:rhythm-gallery-from-left}
+@keyframes rhythm-gallery-from-right{from{opacity:.55;transform:translateX(7%) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes rhythm-gallery-from-left{from{opacity:.55;transform:translateX(-7%) scale(.99)}to{opacity:1;transform:translateX(0) scale(1)}}
