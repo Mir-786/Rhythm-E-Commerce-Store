@@ -15,6 +15,7 @@ export type Product = {
   colors: string[];
   customizable: boolean;
   is_active: boolean;
+  sort_order?: number;
   created_at: string;
 };
 

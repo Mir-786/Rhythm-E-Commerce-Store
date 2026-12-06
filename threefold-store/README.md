@@ -167,3 +167,19 @@ The site now uses the RHYTHM brand, a left-side slide menu with login/create-acc
 - Changed the loading mark and footer brand mark to **R**.
 
 Google sign-in and password recovery still require the matching Supabase Auth provider and redirect URL configuration in the Supabase dashboard.
+
+
+## Homepage product order and direct page URLs (latest)
+
+- In **Admin dashboard → Products**, use the up/down arrow controls to set the catalogue order. The first product in this list appears first in the homepage product grid. The order is saved to Supabase in `products.sort_order`.
+- Run the updated `supabase/schema.sql` in Supabase SQL Editor before deploying this version. It safely adds and initializes the `sort_order` column for existing products. Existing products are initially ordered oldest-first; after that, admin changes are retained.
+- Product detail pages use `/product/<slug>`, categories use `/category/<slug>`, the catalogue uses `/products`, customer orders use `/orders`, admin uses `/admin`, and checkout uses `/checkout`. A catch-all App Router page serves these client-rendered routes so direct links and browser refreshes do not fall through to a 404/home redirect.
+- Admin order cards now show customer name and phone below the order amount. The WhatsApp action opens a chat with a prefilled message containing product names, line amounts, order total and current status. The message action opens the device SMS composer with the same essential order summary. The customer must tap Send in their messaging app.
+- Category product grids animate smoothly when switching category tabs.
+
+### Deploy this update
+
+1. Back up your Supabase project.
+2. Run the updated `supabase/schema.sql` in Supabase SQL Editor.
+3. Replace the project files in your GitHub repository with this ZIP's contents. Keep your existing Vercel environment variables unchanged.
+4. Redeploy from Vercel and test product order changes, direct product URL refresh, `/orders`, `/admin`, and the WhatsApp/SMS links on a phone.

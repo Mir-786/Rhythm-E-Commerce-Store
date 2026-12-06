@@ -26,10 +26,18 @@ create table if not exists public.products (
   colors text[] not null default '{}',
   customizable boolean not null default false,
   is_active boolean not null default true,
+  sort_order integer,
   created_at timestamptz not null default now()
 );
 
 alter table public.products add column if not exists images jsonb not null default '[]'::jsonb;
+alter table public.products add column if not exists sort_order integer;
+-- Initialize the display order once for rows that predate this feature.
+with ranked as (select id, row_number() over (order by created_at asc, id asc) - 1 as position from public.products)
+update public.products p set sort_order = ranked.position from ranked where p.id = ranked.id and p.sort_order is null;
+alter table public.products alter column sort_order set default 0;
+alter table public.products alter column sort_order set not null;
+create index if not exists products_home_order_idx on public.products(is_active, sort_order);
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),

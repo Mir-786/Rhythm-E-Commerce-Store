@@ -1,5 +1,8 @@
 import Storefront from "@/components/storefront";
 
-export default function RoutedStorePage() {
+// Keep client-side storefront routes addressable on direct navigation and refresh.
+export const dynamic = "force-dynamic";
+
+export default function StorefrontRoute() {
   return <Storefront />;
 }
