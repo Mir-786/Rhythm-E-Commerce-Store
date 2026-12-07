@@ -183,3 +183,9 @@ Google sign-in and password recovery still require the matching Supabase Auth pr
 2. Run the updated `supabase/schema.sql` in Supabase SQL Editor.
 3. Replace the project files in your GitHub repository with this ZIP's contents. Keep your existing Vercel environment variables unchanged.
 4. Redeploy from Vercel and test product order changes, direct product URL refresh, `/orders`, `/admin`, and the WhatsApp/SMS links on a phone.
+
+
+## Admin new-order notifications
+The admin dashboard subscribes to Supabase Realtime `INSERT` events on `public.orders`. When a new order arrives while an admin is signed in, the dashboard updates immediately and displays an in-app alert. Click **Enable order alerts** in the admin dashboard to allow browser notifications on that device.
+
+If this is an existing Supabase project, run the Realtime publication statement from `supabase/schema.sql` (the `alter publication supabase_realtime add table public.orders` block) in the Supabase SQL Editor if it has not already been applied. Browser notifications require the site to remain open in a browser; notifications when the site is fully closed require a separate web-push service worker/backend.

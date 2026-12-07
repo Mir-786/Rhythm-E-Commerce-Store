@@ -309,3 +309,12 @@ using (bucket_id = 'product-images' and public.is_admin());
 -- IMPORTANT: After creating your own account and confirming its email, run this command
 -- with the email address you registered. Never make the admin role available in sign-up UI.
 -- update public.profiles set role = 'admin' where email = 'YOUR-LOGIN-EMAIL@example.com';
+
+
+-- Enable Supabase Realtime for new-order alerts in the admin dashboard.
+do $$
+begin
+  alter publication supabase_realtime add table public.orders;
+exception
+  when duplicate_object then null;
+end $$;
