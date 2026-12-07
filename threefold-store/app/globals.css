@@ -242,3 +242,11 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
 .cart-title-link:hover{text-decoration:underline;text-underline-offset:3px}
 .product-page-actions{display:flex;gap:8px;align-items:center}
 @media(max-width:720px){.confirm-modal{padding:28px 22px}.confirm-actions{flex-direction:column}.cart-product-link img{width:65px;height:75px}}
+
+/* Layer product editor and logout confirmation above product view/menu overlays. */
+.modal-overlay:has(.product-form-modal){z-index:180!important}
+.logout-confirm-overlay{z-index:220!important;background:rgba(20,24,20,.48);backdrop-filter:blur(5px)}
+.logout-confirm-overlay .confirm-modal{border-radius:22px;padding:32px;max-width:390px;border:1px solid rgba(35,55,40,.08);box-shadow:0 24px 80px rgba(20,30,20,.2)}
+.logout-confirm-overlay .confirm-icon{width:44px;height:44px;border-radius:14px}
+.logout-confirm-overlay .confirm-actions button{border-radius:12px;min-height:44px}
+@media(max-width:720px){.logout-confirm-overlay{padding:18px}.logout-confirm-overlay .confirm-modal{border-radius:20px;padding:27px 22px}}
