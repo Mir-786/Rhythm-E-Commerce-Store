@@ -229,10 +229,16 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
 .footer-policy a{font-size:12px;text-decoration:underline}
 #return-policy{scroll-margin-top:24px}
 
-/* Cart item links: keep the thumbnail and product name clearly tappable. */
-.cart-product-link,.cart-product-name{border:0;background:transparent;padding:0;cursor:pointer;color:inherit;text-align:left}
-.cart-product-link{display:block;flex:0 0 auto}
-.cart-product-link img{display:block;object-fit:cover}
-.cart-product-name{font:inherit;font-weight:700;line-height:1.35}
-.cart-product-name:hover{text-decoration:underline;text-underline-offset:3px}
-.product-detail-actions{display:flex;align-items:center;gap:8px}
+/* RHYTHM modern logout confirmation and clickable bag product links */
+.confirm-modal{width:min(410px,100%);background:var(--white);padding:34px;box-shadow:var(--shadow);text-align:center;animation:confirm-pop .22s ease both}
+.confirm-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;background:#eef0e9;color:var(--green)}
+.confirm-modal h2{font-size:30px;font-weight:600;letter-spacing:-.04em;margin:8px 0}
+.confirm-modal p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 23px}
+.confirm-actions{display:flex;gap:10px;justify-content:center}.confirm-actions button{flex:1;justify-content:center;padding:13px 12px}
+@keyframes confirm-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cart-product-link{border:0;padding:0;background:transparent;cursor:pointer;display:block;align-self:start}
+.cart-product-link img{width:79px;height:88px;object-fit:contain;background:#eceae2;padding:8px}
+.cart-title-link{border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cart-title-link:hover{text-decoration:underline;text-underline-offset:3px}
+.product-page-actions{display:flex;gap:8px;align-items:center}
+@media(max-width:720px){.confirm-modal{padding:28px 22px}.confirm-actions{flex-direction:column}.cart-product-link img{width:65px;height:75px}}
