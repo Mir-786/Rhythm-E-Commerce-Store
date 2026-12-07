@@ -220,3 +220,19 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
 .admin-order-filter span{font-size:12px;color:var(--muted,#777);margin-left:auto}
 .variant-select{display:block;width:100%;margin-top:9px}
 @media(max-width:560px){.admin-order-filter{align-items:stretch}.admin-order-filter select{flex:1;min-width:150px}.admin-order-filter span{width:100%;margin-left:0}}
+
+
+/* Footer contact and return policy */
+.footer-policy{max-width:760px;margin:0 auto;padding:18px 0 8px;border-top:1px solid rgba(0,0,0,.1);color:inherit}
+.footer-policy strong{display:block;font-size:13px;margin-bottom:6px}
+.footer-policy p{font-size:12px;line-height:1.65;opacity:.72;margin:0 0 6px}
+.footer-policy a{font-size:12px;text-decoration:underline}
+#return-policy{scroll-margin-top:24px}
+
+/* Cart item links: keep the thumbnail and product name clearly tappable. */
+.cart-product-link,.cart-product-name{border:0;background:transparent;padding:0;cursor:pointer;color:inherit;text-align:left}
+.cart-product-link{display:block;flex:0 0 auto}
+.cart-product-link img{display:block;object-fit:cover}
+.cart-product-name{font:inherit;font-weight:700;line-height:1.35}
+.cart-product-name:hover{text-decoration:underline;text-underline-offset:3px}
+.product-detail-actions{display:flex;align-items:center;gap:8px}
