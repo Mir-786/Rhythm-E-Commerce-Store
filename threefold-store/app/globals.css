@@ -250,3 +250,45 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
 .logout-confirm-overlay .confirm-icon{width:44px;height:44px;border-radius:14px}
 .logout-confirm-overlay .confirm-actions button{border-radius:12px;min-height:44px}
 @media(max-width:720px){.logout-confirm-overlay{padding:18px}.logout-confirm-overlay .confirm-modal{border-radius:20px;padding:27px 22px}}
+
+/* RHYTHM product page: keep image and purchase details side-by-side on
+   tablet/laptop portrait layouts; phones retain the stacked mobile layout. */
+@media (min-width: 721px) and (orientation: portrait) {
+  .product-view-overlay .product-modal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: 68px minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+  }
+  .product-view-overlay .product-view-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+  .product-view-overlay .modal-product-image {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 68px;
+    width: 100%;
+    min-width: 0;
+    height: min(78vh, 760px);
+    min-height: 420px;
+    aspect-ratio: auto;
+    padding: clamp(18px, 3vw, 42px);
+    align-self: start;
+  }
+  .product-view-overlay .modal-product-copy {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(22px, 3.2vw, 48px);
+  }
+}
