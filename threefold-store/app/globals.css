@@ -418,34 +418,3 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
   .product-view-overlay .modal-product-copy .modal-safe { margin-top: 5px !important; }
   .product-view-overlay .modal-product-copy .field-label textarea { max-height: 54px; }
 }
-
-
-/* Header right-side empty gap fix */
-.site-header {
-  width: 100%;
-  box-sizing: border-box;
-}
-.site-header .header-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex: 0 0 auto;
-  margin-left: auto;
-  min-width: max-content;
-}
-.site-header .bag-trigger,
-.site-header .account-trigger,
-.site-header .search-trigger {
-  flex: 0 0 auto;
-}
-@media (max-width: 720px) {
-  .site-header {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-  }
-  .site-header .header-actions {
-    margin-left: auto;
-    padding-right: 0;
-  }
-}
