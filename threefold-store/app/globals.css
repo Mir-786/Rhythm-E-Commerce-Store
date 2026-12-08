@@ -498,3 +498,98 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
     margin-right: 0 !important;
   }
 }
+
+
+/* Landscape product page: use the full available width and keep the purchase panel usable */
+@media (min-width: 721px) and (orientation: landscape) {
+  .product-view-overlay {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 0 !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .product-view-overlay .product-modal {
+    width: min(100%, 1440px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    max-height: none !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: 68px minmax(0, 1fr) !important;
+    overflow: visible !important;
+  }
+  .product-view-overlay .product-view-header {
+    grid-column: 1 / -1 !important;
+    position: sticky !important;
+    top: 0 !important;
+    height: 68px !important;
+  }
+  .product-view-overlay .modal-product-image {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: calc(100dvh - 68px) !important;
+    max-height: none !important;
+    padding: clamp(14px, 2vw, 30px) !important;
+    align-self: start !important;
+  }
+  .product-view-overlay .modal-product-image img {
+    max-height: calc(100dvh - 120px) !important;
+  }
+  .product-view-overlay .modal-product-copy {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    height: calc(100dvh - 68px) !important;
+    max-height: calc(100dvh - 68px) !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    padding: clamp(12px, 1.7vw, 24px) clamp(14px, 2vw, 30px) 22px !important;
+    display: block !important;
+  }
+  .product-view-overlay .modal-product-copy h2 {
+    font-size: clamp(19px, 1.8vw, 27px) !important;
+    line-height: 1.12 !important;
+    margin: 4px 0 6px !important;
+  }
+  .product-view-overlay .modal-product-copy .modal-price {
+    margin: 4px 0 9px !important;
+    font-size: 15px !important;
+  }
+  .product-view-overlay .modal-product-copy > p {
+    display: block !important;
+    max-height: 2.6em !important;
+    overflow: hidden !important;
+    line-height: 1.3 !important;
+    margin: 0 0 7px !important;
+  }
+  .product-view-overlay .modal-product-copy .field-label {
+    margin: 7px 0 !important;
+  }
+  .product-view-overlay .modal-product-copy .choice-row {
+    margin-top: 4px !important;
+    gap: 5px !important;
+  }
+  .product-view-overlay .modal-product-copy .choice {
+    padding: 5px 9px !important;
+  }
+  .product-view-overlay .modal-product-copy .product-quantity-row {
+    margin-top: 7px !important;
+  }
+  .product-view-overlay .modal-product-copy .product-purchase-actions {
+    margin-top: 9px !important;
+    margin-bottom: 8px !important;
+  }
+  .product-view-overlay .modal-product-copy .product-purchase-actions button {
+    min-height: 42px !important;
+  }
+  .product-view-overlay .modal-product-copy .modal-safe {
+    margin-top: 6px !important;
+  }
+}
