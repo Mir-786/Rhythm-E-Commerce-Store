@@ -253,17 +253,18 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
 
 /* RHYTHM product page: keep image and purchase details side-by-side on
    tablet/laptop portrait layouts; phones retain the stacked mobile layout. */
-@media (min-width: 721px) and (orientation: portrait) {
+@media (min-width: 721px) {
   .product-view-overlay .product-modal {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     grid-template-rows: 68px minmax(0, 1fr);
     align-items: start;
-    width: 100%;
-    max-width: 100%;
+    width: min(1240px, calc(100vw - 64px));
+    max-width: 1240px;
     min-width: 0;
     min-height: 0;
-    overflow: visible;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
   }
   .product-view-overlay .product-view-header {
     grid-column: 1 / -1;
@@ -290,5 +291,25 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
     min-width: 0;
     min-height: 0;
     padding: clamp(22px, 3.2vw, 48px);
+  }
+}
+
+/* Laptop and desktop landscape: keep the gallery and all purchase details in two columns. */
+@media (min-width: 1000px) and (orientation: landscape) {
+  .product-view-overlay { justify-content: center; align-items: center; padding: 24px; }
+  .product-view-overlay .product-modal {
+    width: min(1240px, calc(100vw - 48px)) !important;
+    max-width: 1240px !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: 68px minmax(0, 1fr);
+    max-height: calc(100vh - 48px);
+  }
+  .product-view-overlay .modal-product-image {
+    height: min(76vh, 760px);
+    min-height: 360px;
+  }
+  .product-view-overlay .modal-product-copy {
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
   }
 }
