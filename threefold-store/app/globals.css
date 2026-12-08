@@ -418,3 +418,83 @@ button:focus-visible{outline:2px solid rgba(39,67,46,.45);outline-offset:3px}
   .product-view-overlay .modal-product-copy .modal-safe { margin-top: 5px !important; }
   .product-view-overlay .modal-product-copy .field-label textarea { max-height: 54px; }
 }
+
+
+/* Header right-side empty gap fix */
+.site-header {
+  width: 100%;
+  box-sizing: border-box;
+}
+.site-header .header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  margin-left: auto;
+  min-width: max-content;
+}
+.site-header .bag-trigger,
+.site-header .account-trigger,
+.site-header .search-trigger {
+  flex: 0 0 auto;
+}
+@media (max-width: 720px) {
+  .site-header {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .site-header .header-actions {
+    margin-left: auto;
+    padding-right: 0;
+  }
+}
+
+
+/* Final fixes: validation feedback must sit above the product overlay */
+.toast {
+  z-index: 9999 !important;
+}
+.toast.toast-error {
+  background: #c90018 !important;
+  color: #fff !important;
+  border: 2px solid #ff8b96 !important;
+  box-shadow: 0 12px 34px rgba(190,0,24,.38) !important;
+  font-weight: 700 !important;
+}
+.product-view-overlay .modal-product-copy .field-label.variant-error {
+  display: block !important;
+  color: #b00016 !important;
+  background: #fff0f1 !important;
+  border: 2px solid #d71935 !important;
+  outline: 3px solid rgba(215,25,53,.14) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  margin: 8px 0 !important;
+  box-shadow: 0 0 0 3px rgba(215,25,53,.08) !important;
+}
+.product-view-overlay .modal-product-copy .field-label.variant-error .choice {
+  border: 1.5px solid #d71935 !important;
+}
+.product-view-overlay .modal-product-copy .field-label.variant-error .variant-select {
+  border: 2px solid #d71935 !important;
+  background-color: #fff !important;
+}
+
+/* Keep header actions at the actual right edge instead of leaving a wide gutter */
+@media (min-width: 901px) {
+  .site-header {
+    padding-right: 24px !important;
+    padding-left: max(5.7vw, 22px) !important;
+  }
+  .site-header .header-actions {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+  .site-header .bag-trigger {
+    margin-right: 0 !important;
+  }
+}
